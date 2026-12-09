@@ -1,0 +1,6 @@
+<form method="GET" class="d-flex gap-2 mb-3" role="search">
+  {{#if hiddenName}}<input type="hidden" name="{{hiddenName}}" value="{{hiddenValue}}">{{/if}}
+  {{#if @root.query.status}}<input type="hidden" name="status" value="{{@root.query.status}}">{{/if}}
+  <input type="search" name="search" class="form-control" placeholder="{{placeholder}}" value="{{@root.query.search}}" aria-label="Buscar">
+  <button class="btn btn-outline-secondary text-nowrap" type="submit"><i class="bi bi-search"></i> Buscar</button>
+</form>

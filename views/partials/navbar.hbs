@@ -1,0 +1,51 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-brand">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{{#if currentUser}}{{currentUser.home}}{{else}}/login{{/if}}">
+      <i class="bi bi-basket2-fill me-1"></i>AppCenar
+    </a>
+    {{#if currentUser}}
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        {{#if currentUser.isClient}}
+          <li class="nav-item"><a class="nav-link" href="/client">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/profile">Mi perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/orders">Mis pedidos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/addresses">Mis direcciones</a></li>
+          <li class="nav-item"><a class="nav-link" href="/client/favorites">Mis favoritos</a></li>
+        {{/if}}
+        {{#if currentUser.isCommerce}}
+          <li class="nav-item"><a class="nav-link" href="/commerce">Home del comercio</a></li>
+          <li class="nav-item"><a class="nav-link" href="/commerce/profile">Perfil del comercio</a></li>
+          <li class="nav-item"><a class="nav-link" href="/commerce/categories">Categorías</a></li>
+          <li class="nav-item"><a class="nav-link" href="/commerce/products">Productos</a></li>
+        {{/if}}
+        {{#if currentUser.isDelivery}}
+          <li class="nav-item"><a class="nav-link" href="/delivery">Home del delivery</a></li>
+          <li class="nav-item"><a class="nav-link" href="/delivery/profile">Perfil del delivery</a></li>
+        {{/if}}
+        {{#if currentUser.isAdmin}}
+          <li class="nav-item"><a class="nav-link" href="/admin">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/clients">Clientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/deliveries">Delivery</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/commerces">Comercios</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/configuration">Configuración</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/admins">Administradores</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/commerce-types">Tipos de comercio</a></li>
+        {{/if}}
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <span class="navbar-text text-white-50 small">
+          <i class="bi bi-person-circle"></i>
+          {{#if currentUser.isCommerce}}{{currentUser.commerceName}}{{else}}{{currentUser.firstName}} {{currentUser.lastName}}{{/if}}
+        </span>
+        <form action="/logout" method="POST" class="m-0">
+          <button type="submit" class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</button>
+        </form>
+      </div>
+    </div>
+    {{/if}}
+  </div>
+</nav>

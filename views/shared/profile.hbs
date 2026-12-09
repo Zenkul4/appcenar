@@ -1,0 +1,85 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3"><i class="bi bi-person-gear text-brand"></i> {{#if currentUser.isCommerce}}Perfil del comercio{{else}}Mi perfil{{/if}}</h1>
+        {{> formErrors}}
+        <form action="{{currentUser.home}}/profile" method="POST" enctype="multipart/form-data" novalidate>
+          {{#if currentUser.isCommerce}}
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="{{profile.commerce.logo}}" alt="Logo actual" class="thumb-lg rounded border">
+            <div>
+              <div class="fw-semibold">{{profile.commerce.name}}</div>
+              <div class="text-muted small">{{profile.commerce.commerceType.name}}</div>
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label for="logo" class="form-label">Logo del comercio <span class="text-muted small">(opcional)</span></label>
+              <input type="file" id="logo" name="logo" accept="image/*" class="form-control {{isInvalid errors 'logo'}} {{isInvalid errors 'file'}}">
+              <div class="invalid-feedback">{{fieldError errors 'logo'}}{{fieldError errors 'file'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="openingTime" class="form-label">Hora de apertura</label>
+              <input type="time" id="openingTime" name="openingTime" class="form-control {{isInvalid errors 'openingTime'}}" value="{{val old 'openingTime' profile.commerce.openingTime}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'openingTime'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="closingTime" class="form-label">Hora de cierre</label>
+              <input type="time" id="closingTime" name="closingTime" class="form-control {{isInvalid errors 'closingTime'}}" value="{{val old 'closingTime' profile.commerce.closingTime}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'closingTime'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="phone" class="form-label">Teléfono</label>
+              <input type="tel" id="phone" name="phone" class="form-control {{isInvalid errors 'phone'}}" value="{{val old 'phone' profile.phone}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'phone'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Correo</label>
+              <input type="email" id="email" name="email" class="form-control {{isInvalid errors 'email'}}" value="{{val old 'email' profile.email}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'email'}}</div>
+            </div>
+          </div>
+          {{else}}
+          <div class="d-flex align-items-center gap-3 mb-3">
+            {{#if profile.profileImage}}<img src="{{profile.profileImage}}" alt="Foto actual" class="thumb-lg rounded-circle border">{{/if}}
+            <div>
+              <div class="fw-semibold">{{profile.userName}}</div>
+              <div class="text-muted small">{{profile.email}}</div>
+              {{#if currentUser.isDelivery}}
+                <span class="badge {{#if profile.isAvailable}}bg-success{{else}}bg-secondary{{/if}} mt-1">{{#if profile.isAvailable}}Disponible{{else}}Ocupado{{/if}}</span>
+              {{/if}}
+            </div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="firstName" class="form-label">Nombre</label>
+              <input type="text" id="firstName" name="firstName" class="form-control {{isInvalid errors 'firstName'}}" value="{{val old 'firstName' profile.firstName}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'firstName'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="lastName" class="form-label">Apellido</label>
+              <input type="text" id="lastName" name="lastName" class="form-control {{isInvalid errors 'lastName'}}" value="{{val old 'lastName' profile.lastName}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'lastName'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="phone" class="form-label">Teléfono</label>
+              <input type="tel" id="phone" name="phone" class="form-control {{isInvalid errors 'phone'}}" value="{{val old 'phone' profile.phone}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'phone'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="profileImage" class="form-label">Foto de usuario <span class="text-muted small">(opcional)</span></label>
+              <input type="file" id="profileImage" name="profileImage" accept="image/*" class="form-control {{isInvalid errors 'profileImage'}} {{isInvalid errors 'file'}}">
+              <div class="invalid-feedback">{{fieldError errors 'profileImage'}}{{fieldError errors 'file'}}</div>
+            </div>
+          </div>
+          {{/if}}
+          <div class="d-flex justify-content-between mt-4">
+            <a href="{{currentUser.home}}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Volver atrás</a>
+            <button type="submit" class="btn btn-brand"><i class="bi bi-save"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

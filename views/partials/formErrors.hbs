@@ -1,0 +1,8 @@
+{{#if formError}}
+<div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{formError}}</div>
+{{else if errorList}}
+<div class="alert alert-danger" role="alert">
+  <i class="bi bi-exclamation-triangle me-1"></i>Revise los campos marcados:
+  <ul class="mb-0 mt-1">{{#each errorList}}<li>{{message}}</li>{{/each}}</ul>
+</div>
+{{/if}}

@@ -1,0 +1,51 @@
+<div class="mb-3">
+  <a href="/client/commerces/{{commerce.id}}/catalog" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Volver al catálogo</a>
+</div>
+<h1 class="h3 mb-3">Seleccione la dirección de entrega</h1>
+
+<form action="/client/checkout" method="POST" id="checkoutForm">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      {{#if addresses.length}}
+      <div class="list-group shadow-sm">
+        {{#each addresses}}
+        <label class="list-group-item d-flex gap-3 align-items-start py-3">
+          <input class="form-check-input mt-1 address-radio" type="radio" name="addressId" value="{{id}}" {{#if (eq id ../selectedAddressId)}}checked{{/if}}>
+          <span>
+            <span class="fw-semibold d-block">{{label}}</span>
+            <span class="d-block">{{street}}, {{sector}}, {{city}}</span>
+            <span class="small text-muted">{{reference}}</span>
+          </span>
+        </label>
+        {{/each}}
+      </div>
+      {{else}}
+      <div class="alert alert-warning">
+        No tiene direcciones registradas. Debe crear una dirección para poder realizar el pedido.
+        <a href="/client/addresses/create" class="alert-link">Crear dirección</a>
+      </div>
+      {{/if}}
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="{{commerce.logo}}" alt="Logo" class="thumb-lg rounded border">
+            <div class="fw-semibold fs-5">{{commerce.name}}</div>
+          </div>
+          <ul class="list-unstyled small mb-3">
+            {{#each cart.items}}<li class="d-flex justify-content-between"><span>{{name}}</span><span>{{money price}}</span></li>{{/each}}
+          </ul>
+          <div class="d-flex justify-content-between"><span>Subtotal</span><span>{{money totals.subtotal}}</span></div>
+          <div class="d-flex justify-content-between"><span>ITBIS ({{totals.itbisPercentage}}%)</span><span>{{money totals.itbisAmount}}</span></div>
+          <hr>
+          <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>{{money totals.total}}</span></div>
+          <button type="submit" id="orderButton" class="btn btn-brand w-100 mt-3" {{#unless selectedAddressId}}disabled{{/unless}}>
+            <i class="bi bi-bag-check"></i> Pedir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

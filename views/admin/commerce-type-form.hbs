@@ -1,0 +1,34 @@
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">{{title}}</h1>
+        {{> formErrors}}
+        <form action="{{#if type}}/admin/commerce-types/{{type.id}}/edit{{else}}/admin/commerce-types/create{{/if}}" method="POST" enctype="multipart/form-data" novalidate>
+          <div class="mb-3">
+            <label for="name" class="form-label">Nombre del tipo</label>
+            <input type="text" id="name" name="name" class="form-control {{isInvalid errors 'name'}}" value="{{val old 'name' type.name}}" required>
+            <div class="invalid-feedback">{{fieldError errors 'name'}}</div>
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Descripción</label>
+            <input type="text" id="description" name="description" class="form-control {{isInvalid errors 'description'}}" value="{{val old 'description' type.description}}" required>
+            <div class="invalid-feedback">{{fieldError errors 'description'}}</div>
+          </div>
+          <div class="mb-3">
+            <label for="icon" class="form-label">Icono del tipo {{#if type}}<span class="text-muted small">(opcional al editar)</span>{{/if}}</label>
+            {{#if type.icon}}
+            <div class="mb-2"><img src="{{type.icon}}" alt="Icono actual" class="thumb-lg"> <span class="small text-muted ms-2">Icono actual</span></div>
+            {{/if}}
+            <input type="file" id="icon" name="icon" accept="image/*" class="form-control {{isInvalid errors 'icon'}} {{isInvalid errors 'file'}}" {{#unless type}}required{{/unless}}>
+            <div class="invalid-feedback">{{fieldError errors 'icon'}}{{fieldError errors 'file'}}</div>
+          </div>
+          <div class="d-flex justify-content-between mt-4">
+            <a href="/admin/commerce-types" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Volver atrás</a>
+            <button type="submit" class="btn btn-brand">{{#if type}}Guardar{{else}}Crear{{/if}}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

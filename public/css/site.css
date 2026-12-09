@@ -1,0 +1,42 @@
+:root {
+  --brand: #d9480f;
+  --brand-dark: #b03a0c;
+  --surface: #f7f5f2;
+}
+
+body { background: var(--surface); }
+
+.bg-brand { background-color: var(--brand) !important; }
+.text-brand { color: var(--brand) !important; }
+
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+}
+
+.page-item.active .page-link { background-color: var(--brand); border-color: var(--brand); }
+.page-link { color: var(--brand); }
+
+.thumb-sm { width: 32px; height: 32px; object-fit: contain; }
+.thumb { width: 48px; height: 48px; object-fit: cover; background: #fff; }
+.thumb-lg { width: 64px; height: 64px; object-fit: cover; background: #fff; }
+.thumb-xl { width: 120px; height: 120px; object-fit: cover; background: #fff; }
+.type-icon { width: 72px; height: 72px; object-fit: contain; }
+.product-img { height: 160px; object-fit: cover; }
+
+.card-hover { transition: transform .15s ease, box-shadow .15s ease; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08) !important; }
+
+.cart-card { top: 1rem; }
+.metric-value { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+
+.form-control.is-invalid ~ .invalid-feedback,
+.form-select.is-invalid ~ .invalid-feedback { display: block; }

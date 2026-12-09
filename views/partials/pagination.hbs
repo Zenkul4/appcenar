@@ -1,0 +1,9 @@
+{{#if (gt page.totalPages 1)}}
+<nav aria-label="Paginación" class="mt-3">
+  <ul class="pagination justify-content-center">
+    {{#each (pagination page @root.query)}}
+    <li class="page-item {{#if active}}active{{/if}}"><a class="page-link" href="{{url}}">{{number}}</a></li>
+    {{/each}}
+  </ul>
+</nav>
+{{/if}}

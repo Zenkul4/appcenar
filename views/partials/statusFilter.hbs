@@ -1,0 +1,5 @@
+<div class="btn-group mb-3" role="group" aria-label="Filtrar por estado">
+  <a href="?" class="btn btn-sm {{#if @root.query.isActive}}btn-outline-secondary{{else}}btn-secondary{{/if}}">Todos</a>
+  <a href="?isActive=true" class="btn btn-sm {{#if (eq @root.query.isActive 'true')}}btn-secondary{{else}}btn-outline-secondary{{/if}}">Activos</a>
+  <a href="?isActive=false" class="btn btn-sm {{#if (eq @root.query.isActive 'false')}}btn-secondary{{else}}btn-outline-secondary{{/if}}">Inactivos</a>
+</div>

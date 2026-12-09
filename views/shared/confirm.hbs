@@ -1,0 +1,15 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm border-0 text-center">
+      <div class="card-body p-4">
+        <i class="bi bi-exclamation-triangle display-5 {{#if danger}}text-danger{{else}}text-warning{{/if}}"></i>
+        <h1 class="h4 mt-3">{{message}}</h1>
+        {{#if detail}}<p class="text-muted">{{detail}}</p>{{/if}}
+        <form action="{{action}}" method="POST" class="d-flex justify-content-center gap-2 mt-4">
+          <a href="{{cancelUrl}}" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-danger">Aceptar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

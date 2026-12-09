@@ -1,0 +1,44 @@
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-3">{{title}}</h1>
+        {{> formErrors}}
+        <form action="{{#if address}}/client/addresses/{{address.id}}/edit{{else}}/client/addresses/create{{/if}}" method="POST" novalidate>
+          <div class="mb-3">
+            <label for="label" class="form-label">Nombre de la dirección</label>
+            <input type="text" id="label" name="label" placeholder="Casa, Trabajo..." class="form-control {{isInvalid errors 'label'}}" value="{{val old 'label' address.label}}" required>
+            <div class="invalid-feedback">{{fieldError errors 'label'}}</div>
+          </div>
+          <p class="form-label mb-2">Descripción de la dirección</p>
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label for="street" class="form-label small text-muted">Calle y número</label>
+              <input type="text" id="street" name="street" class="form-control {{isInvalid errors 'street'}}" value="{{val old 'street' address.street}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'street'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="sector" class="form-label small text-muted">Sector</label>
+              <input type="text" id="sector" name="sector" class="form-control {{isInvalid errors 'sector'}}" value="{{val old 'sector' address.sector}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'sector'}}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="city" class="form-label small text-muted">Ciudad</label>
+              <input type="text" id="city" name="city" class="form-control {{isInvalid errors 'city'}}" value="{{val old 'city' address.city}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'city'}}</div>
+            </div>
+            <div class="col-md-12">
+              <label for="reference" class="form-label small text-muted">Referencia</label>
+              <input type="text" id="reference" name="reference" class="form-control {{isInvalid errors 'reference'}}" value="{{val old 'reference' address.reference}}" required>
+              <div class="invalid-feedback">{{fieldError errors 'reference'}}</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between mt-4">
+            <a href="/client/addresses" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Volver atrás</a>
+            <button type="submit" class="btn btn-brand">{{#if address}}Guardar{{else}}Crear{{/if}}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
