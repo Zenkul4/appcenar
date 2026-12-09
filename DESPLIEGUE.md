@@ -37,7 +37,7 @@ Sube el repositorio a GitHub, sin `.env` (ya está en `.gitignore`). Ese reposit
 6. Railway ejecuta `npm start`, que usa el entorno `development` (base `appcenar_dev`), y vuelve a desplegar cada vez que guardas variables.
 
 ## 4. Comprobar
-- Abre la URL, entra como admin y cambia la contraseña en "Mi perfil".
+- Abre la URL y entra como admin con la contraseña que pusiste con `npm run admin:password:dev` (el admin por defecto no se puede editar desde la app; ver README).
 - Registra un usuario con un correo tuyo, del tipo `tu.correo+algo@gmail.com`, y confirma que llega el correo de activación (revisa spam).
 - Abre `https://.../api-docs` para ver Swagger.
 

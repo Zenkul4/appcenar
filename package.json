@@ -12,6 +12,9 @@
     "seed:qa": "cross-env NODE_ENV=qa node src/seeders/run.js",
     "seed:demo:dev": "cross-env NODE_ENV=development node src/seeders/run.js --demo",
     "seed:demo:qa": "cross-env NODE_ENV=qa node src/seeders/run.js --demo",
+    "admin:password:dev": "cross-env NODE_ENV=development node scripts/set-admin-password.js",
+    "admin:password:qa": "cross-env NODE_ENV=qa node scripts/set-admin-password.js",
+    "admin:password:hash": "node scripts/set-admin-password.js --hash",
     "test:smoke": "cross-env NODE_ENV=qa node scripts/smoke-api.js",
     "demo": "cross-env NODE_ENV=development node scripts/demo-memory.js"
   },

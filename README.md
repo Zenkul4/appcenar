@@ -36,7 +36,7 @@ Las dos comparten modelos y reglas de negocio (`src/services`). El archivo [REQU
    ```
    Para usar la base de QA, ejecute `npm run qa` (y `npm run seed:qa` / `npm run seed:demo:qa` para sembrarla).
 
-Abra <http://localhost:3000>. El administrador por defecto se toma de `DEFAULT_ADMIN_*` en `.env` (usuario `admin`). No se puede editar ni inactivar.
+Abra <http://localhost:3000>. El administrador por defecto se toma de `DEFAULT_ADMIN_*` en `.env` (usuario `admin`). No se puede editar ni inactivar desde la app. Para cambiar su contraseña en una base que ya existe, ponga la nueva en `DEFAULT_ADMIN_PASSWORD` y ejecute `npm run admin:password:dev` (o `admin:password:qa`).
 
 ## Probar sin Atlas
 
