@@ -16,7 +16,8 @@ process.env.MONGOMS_DOWNLOAD_DIR ??= path.join(os.homedir(), '.cache', 'mongodb-
 const { MongoMemoryReplSet } = await import('mongodb-memory-server');
 const replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
 process.env.DB_URI = replSet.getUri('appcenar_smoke');
-process.env.MAIL_HOST = ''; // sin SMTP: los correos quedan en el outbox
+process.env.MAIL_HOST = ''; // sin SMTP ni Brevo: los correos quedan en el outbox
+process.env.BREVO_API_KEY = '';
 process.env.APP_URL = 'http://localhost';
 
 const { connectDB, disconnectDB } = await import('../src/config/db.js');

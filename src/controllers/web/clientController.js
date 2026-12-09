@@ -16,6 +16,8 @@ export async function home(req, res) {
 
 // ---------- Listado de comercios por tipo ----------
 export async function commerces(req, res) {
+  // Sin tipo elegido no hay listado que mostrar: vuelve al home con los tipos
+  if (!req.query.type) return res.redirect('/client');
   const type = await catalogService.getActiveCommerceType(req.query.type);
   const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
   const [page, totalOfType] = await Promise.all([
