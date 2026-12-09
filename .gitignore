@@ -4,3 +4,11 @@ public/uploads/**/*
 !public/uploads/**/.gitkeep
 *.log
 .claude/
+
+# Archivos que no son parte de AppCenar (quedan solo en local)
+*.docx
+*.pdf
+~$*
+PENDIENTES.md
+DESPLIEGUE.md
+Entrega-AppCenar.zip
